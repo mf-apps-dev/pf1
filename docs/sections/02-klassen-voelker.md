@@ -1,3 +1,6 @@
+> **Historisch:** Analyse der Excel-Vorlage vom Projektstart. Maßgeblich ist heute das Regelwerk,
+> siehe `AGENTS.md` („Regel-Autorität“).
+
 # 02 — Content Data Tables: Classes (Klasse) & Races (Volk)
 
 Source workbook: *Bogen 6.61 Spieler* (PF1e, German, Ulisses).

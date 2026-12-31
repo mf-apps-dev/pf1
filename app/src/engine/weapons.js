@@ -1,5 +1,5 @@
 /**
- * Weapon attack/damage engine — 1:1 faithful to Bogen 6.61 Spieler.xlsx
+ * Weapon attack/damage engine — nach Grundregelwerk (siehe AGENTS.md „Regel-Autorität“)
  *
  * Attack bonus = BAB + STmod (melee) or GEmod (ranged) + enhancement + misc
  * Damage      = die + STmod * str_mult (melee) or 0 (ranged unless composite)

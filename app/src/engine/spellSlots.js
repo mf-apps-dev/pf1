@@ -1,5 +1,5 @@
 /**
- * spellSlots.js — Zauber pro Tag / bekannte Zauber, 1:1 aus dem Excel (Blatt "Klasse").
+ * spellSlots.js — Zauber pro Tag / bekannte Zauber, Daten aus data/spell_progression.json, Grundklassen gegen das Grundregelwerk geprüft.
  * Daten: data/spell_progression.json, erzeugt mit tools/build_spell_progression.py.
  *
  * Excel-Kodierung in `day`:  99 = unbegrenzt (Grad 0 bei Spontanzauberern),

@@ -1,5 +1,5 @@
 /**
- * Combat engine — 1:1 faithful to Bogen 6.61 Spieler.xlsx
+ * Combat engine — nach Grundregelwerk (siehe AGENTS.md „Regel-Autorität“)
  *
  * Excel references (Bogen sheet):
  *   GAB melee  = BAB + STMod + misc

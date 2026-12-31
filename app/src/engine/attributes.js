@@ -1,5 +1,5 @@
 /**
- * Attribute engine — 1:1 faithful to Bogen 6.61 Spieler.xlsx
+ * Attribute engine — nach Grundregelwerk (siehe AGENTS.md „Regel-Autorität“)
  *
  * Excel reference:
  *   Bogen!T26 = VLOOKUP(ST + BuffST, Attributtab, 2)

@@ -1,3 +1,5 @@
+> **Historisch:** umgesetzter Auftrag für das Redesign. Gültige Regeln stehen in `AGENTS.md`.
+
 # Auftrag: Mobile-/Tablet-/Desktop-Redesign umsetzen
 
 Dieser Ordner ist ein Design-Handoff. Er gehört nach `docs/design/mobile_redesign/` im Repo.

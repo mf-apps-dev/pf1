@@ -1,3 +1,6 @@
+> **Historisch:** Analyse der Excel-Vorlage vom Projektstart. Maßgeblich ist heute das Regelwerk,
+> siehe `AGENTS.md` („Regel-Autorität“).
+
 # 01 – Kern-Berechnungsengine (Bogen, Fertig, Klasse)
 
 Dokumentiert, wie aus den **Eingaben** (Volk; bis zu 3 Klassen + Stufen; 6 rohe

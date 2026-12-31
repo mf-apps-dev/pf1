@@ -1,3 +1,6 @@
+> **Historisch:** Analyse der Excel-Vorlage vom Projektstart. Maßgeblich ist heute das Regelwerk,
+> siehe `AGENTS.md` („Regel-Autorität“).
+
 # 04 – Waffen, Rüstungen/Schilde & Ausrüstung
 
 Dokumentiert die Datentabellen (Kataloge) und Berechnungsblöcke für Waffen,

@@ -1,5 +1,5 @@
 /**
- * Class progression engine — 1:1 faithful to Bogen 6.61 Spieler.xlsx
+ * Class progression engine — nach Grundregelwerk (siehe AGENTS.md „Regel-Autorität“)
  *
  * Excel reference:
  *   GAB = INDIRECT("c"&KlasseNr*20+Stufe)  col C = BAB

@@ -1,3 +1,6 @@
+> **Historisch:** Analyse der Excel-Vorlage vom Projektstart. Maßgeblich ist heute das Regelwerk,
+> siehe `AGENTS.md` („Regel-Autorität“).
+
 # 03 – Zauber & Kräfte (Spells and Class Abilities)
 
 Documents the spell engine and class-feature engine of the *Bogen 6.61 Spieler*

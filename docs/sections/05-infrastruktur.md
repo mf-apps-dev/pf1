@@ -1,3 +1,6 @@
+> **Historisch:** Analyse der Excel-Vorlage vom Projektstart. Maßgeblich ist heute das Regelwerk,
+> siehe `AGENTS.md` („Regel-Autorität“).
+
 # 05 – Infrastruktur- / Support-Blätter (Listen, Tools, Eigene, Speicher, Einstellungen u. a.)
 
 Dokumentiert die **Nachschlage-, Hilfs- und Datenhaltungs-Blätter**, die die

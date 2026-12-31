@@ -1,3 +1,6 @@
+> **Historisch:** Analyse der Excel-Vorlage vom Projektstart. Maßgeblich ist heute das Regelwerk,
+> siehe `AGENTS.md` („Regel-Autorität“).
+
 # Bestandsaufnahme — „Bogen 6.61 Spieler" (PF1e Bogen)
 
 > Lesbare Gesamtanalyse der Excel-Vorlage als Grundlage für den originalgetreuen
