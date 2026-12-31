@@ -1,0 +1,87 @@
+/* ══ Fähigkeiten-Tab „Nocturne" (Fertigkeiten + Talente) ══ */
+.nc-skills { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.nc-skills-head {
+  position: sticky; top: 0; z-index: 2; display: flex; flex-direction: column; gap: 0.5rem;
+  padding: 0.5rem 0; margin-top: -0.5rem; background: var(--color-bg);
+}
+/* wenig Höhe (Handy quer): Kopf scrollt mit */
+@media (max-height: 500px) { .nc-skills-head { position: static; } }
+
+/* FP-/Talent-Budget */
+.nc-fp { display: flex; flex-direction: column; gap: 0.375rem; }
+.nc-fp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; font-size: 0.8125rem; }
+.nc-fp-val { font-weight: 500; font-variant-numeric: tabular-nums; }
+.nc-fp-val.is-neg { color: var(--c-neg); }
+.nc-fp-val.is-ok { color: var(--color-accent-300); }
+.nc-fp-val.is-warn { color: var(--c-warn); }
+.nc-fp-bar { height: 4px; border-radius: 2px; background: var(--color-neutral-800); overflow: hidden; }
+.nc-fp-bar > div { height: 100%; border-radius: 2px; background: var(--c-warn); transition: width 0.2s; }
+.nc-fp-bar > div.is-ok { background: var(--color-accent); }
+.nc-fp-bar > div.is-neg { background: var(--c-neg); }
+.nc-skills-note { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; color: var(--c-warn); }
+.nc-skills-note svg { flex: none; }
+
+/* Fertigkeitsliste */
+.nc-skill-list { container: skills / inline-size; display: flex; flex-direction: column; background: var(--color-surface); border-radius: var(--radius-md); outline: var(--hc-edge); outline-offset: -1px; }
+.nc-skill-row {
+  display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 3.25rem; padding: 0.25rem 0.375rem 0.25rem 0;
+  min-width: 0; background: none; border: 0; color: inherit; text-align: left;
+}
+.nc-skill-row + .nc-skill-row { border-top: 1px solid var(--color-neutral-900); }
+.nc-skill-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 0.375rem 0.5rem 0.375rem 0.875rem; }
+.nc-skill-title { font-size: 0.9375rem; overflow-wrap: anywhere; hyphens: manual; }
+.nc-skill-meta { display: flex; flex-wrap: wrap; gap: 0 0.5rem; font-size: 0.6875rem; color: var(--color-neutral-500); }
+.nc-skill-rank-tag { color: var(--color-neutral-300); font-variant-numeric: tabular-nums; }
+.nc-skill-total {
+  flex: none; min-width: 3.25rem; height: 2.75rem; padding: 0 0.375rem; border-radius: var(--radius-sm); background: var(--color-neutral-900);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-text); font-size: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums;
+}
+.nc-skill-total.is-neg { color: var(--c-neg); }
+.nc-skill-total.is-na { color: var(--color-neutral-600); }
+.nc-skill-row:active { background: var(--color-neutral-900); }
+@media (hover: hover) and (pointer: fine) {
+  .nc-skill-row:hover .nc-skill-title { color: var(--color-accent-200); }
+  .nc-skill-row:hover .nc-skill-total { background: var(--color-neutral-800); }
+}
+
+/* Talente */
+.nc-feat-row { display: flex; align-items: center; gap: 0.25rem; padding-right: 0.25rem; min-width: 0; }
+.nc-feat-row + .nc-feat-row { border-top: 1px solid var(--color-neutral-900); }
+.nc-feat-main {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.625rem 0.875rem;
+  background: none; border: 0; color: inherit; text-align: left; min-height: 3.25rem;
+}
+.nc-feat-top { display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex-wrap: wrap; }
+.nc-feat-name { font-size: 0.9375rem; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.nc-feat-type {
+  font-size: 0.6875rem; padding: 0.125rem 0.5rem; border-radius: 6px; flex: none;
+  background: var(--color-neutral-800); color: var(--color-neutral-200);
+}
+.nc-feat-type.t-Kampf { background: var(--c-warn-bg); color: var(--c-warn-fg); }
+.nc-feat-type.t-Metamagie, .nc-feat-type.t-Erschaffung { background: var(--color-accent-900); color: var(--color-accent-200); }
+.nc-feat-type.t-Nachteil { background: var(--c-neg-bg); color: var(--c-neg-fg); }
+.nc-feat-desc { font-size: 0.8125rem; color: var(--color-neutral-300); line-height: 1.4; }
+.nc-feat-note { font-size: 0.8125rem; color: var(--color-neutral-500); font-style: italic; white-space: pre-wrap; }
+.nc-feat-db { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.25rem 0.5rem 0.75rem; min-width: 0; }
+.nc-feat-db + .nc-feat-db { border-top: 1px solid var(--color-neutral-900); }
+.nc-icon-btn.is-done { color: var(--color-accent-300); }
+@media (hover: hover) and (pointer: fine) { .nc-feat-main:hover .nc-feat-name { color: var(--color-accent-200); } }
+
+.nc-feat-budget { display: flex; flex-direction: column; gap: 0.125rem; font-size: 0.8125rem; color: var(--color-neutral-300); }
+.nc-feat-budget-line { display: flex; justify-content: space-between; gap: 0.75rem; }
+.nc-feat-budget-n { font-variant-numeric: tabular-nums; color: var(--color-neutral-100); flex: none; }
+.nc-feat-budget-line.is-head { color: var(--color-neutral-100); }
+.nc-feat-budget-line.is-sub { padding-left: 0.75rem; font-size: 0.75rem; color: var(--color-neutral-400); }
+.nc-feat-budget-line > span:first-child { min-width: 0; }
+.nc-feat-budget-n.is-open { color: var(--c-warn); }
+.nc-feat-budget-n.is-neg { color: var(--c-neg); }
+.nc-feat-budget-n.is-auto { color: var(--color-accent-200); font-size: 0.75rem; }
+/* Automatisch / Bonus-Platz an der Talent-Karte */
+.nc-feat-slot { font-size: 0.6875rem; padding: 0.125rem 0.5rem; border-radius: 6px; flex: none; border: 1px solid var(--color-accent-700); color: var(--color-accent-200); }
+.nc-feat-slot.is-auto { background: var(--color-accent-900); border-color: transparent; }
+/* Tags umbrechen in der Kartenspalte statt über den Rand zu ragen (XL: lange Bonus-Platz-Namen); Link-Icon behält Platz */
+.nc-feat-type, .nc-feat-slot { flex: 0 1 auto; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: break-word; line-height: 1.35; }
+.nc-feat-row > .nc-icon-btn { flex: none; }
+.nc-feat-row.is-virtual .nc-feat-name { color: var(--color-neutral-200); }
+.nc-skill-cond-tag { color: var(--color-accent-200); }

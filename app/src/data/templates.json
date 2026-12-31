@@ -1,0 +1,158 @@
+{
+  "templates": [
+    {
+      "id": "geist",
+      "name": "Geist",
+      "page": "MHB I S. 122",
+      "desc": ""
+    },
+    {
+      "id": "halb_celestisch",
+      "name": "Halb Celestisch",
+      "page": "MHB I S. 144",
+      "desc": ""
+    },
+    {
+      "id": "halb_drache",
+      "name": "Halb Drache",
+      "page": "MHB I S. 145",
+      "desc": ""
+    },
+    {
+      "id": "halb_scheusal",
+      "name": "Halb Scheusal",
+      "page": "MHB I S. 146",
+      "desc": ""
+    },
+    {
+      "id": "leichnam",
+      "name": "Leichnam",
+      "page": "MHB I S. 168",
+      "desc": ""
+    },
+    {
+      "id": "celestisch",
+      "name": "Celestisch",
+      "page": "MHB I S. 294",
+      "desc": ""
+    },
+    {
+      "id": "entropisch",
+      "name": "Entropisch",
+      "page": "MHB II S. 292",
+      "desc": ""
+    },
+    {
+      "id": "infernalisch",
+      "name": "Infernalisch",
+      "page": "MHB I S. 294",
+      "desc": ""
+    },
+    {
+      "id": "resolut",
+      "name": "Resolut",
+      "page": "MHB II S. 293",
+      "desc": ""
+    },
+    {
+      "id": "lykanthrop",
+      "name": "Lykanthrop",
+      "page": "MHB I S. 174",
+      "desc": ""
+    },
+    {
+      "id": "skelett",
+      "name": "Skelett",
+      "page": "MHB I S. 239",
+      "desc": ""
+    },
+    {
+      "id": "blutskelett",
+      "name": "Blutskelett",
+      "page": "MHB I S. 240",
+      "desc": ""
+    },
+    {
+      "id": "feuerskelett",
+      "name": "Feuerskelett",
+      "page": "MHB I S. 240",
+      "desc": ""
+    },
+    {
+      "id": "skelettstreiter",
+      "name": "Skelettstreiter",
+      "page": "MHB I S. 241",
+      "desc": ""
+    },
+    {
+      "id": "vampir",
+      "name": "Vampir",
+      "page": "MHB I S. 267",
+      "desc": ""
+    },
+    {
+      "id": "vampirbrut",
+      "name": "Vampirbrut",
+      "page": "MHB I S. 268",
+      "desc": ""
+    },
+    {
+      "id": "zombie",
+      "name": "Zombie",
+      "page": "MHB I S. 287",
+      "desc": ""
+    },
+    {
+      "id": "schneller_zombie",
+      "name": "Schneller Zombie",
+      "page": "MHB I S. 288",
+      "desc": ""
+    },
+    {
+      "id": "verseuchter_zombie",
+      "name": "Verseuchter Zombie",
+      "page": "MHB I S. 288",
+      "desc": ""
+    },
+    {
+      "id": "juju_zombie",
+      "name": "Juju-Zombie",
+      "page": "MHB II S. 291",
+      "desc": ""
+    },
+    {
+      "id": "ogerartige",
+      "name": "Ogerartige",
+      "page": "MHB II S. 183",
+      "desc": ""
+    },
+    {
+      "id": "jung",
+      "name": "Jung",
+      "page": "MHB I S. 295",
+      "desc": ""
+    },
+    {
+      "id": "riesenhaft",
+      "name": "Riesenhaft",
+      "page": "MHB I S. 295",
+      "desc": ""
+    },
+    {
+      "id": "verbessert",
+      "name": "Verbessert",
+      "page": "MHB I S. 295",
+      "desc": ""
+    },
+    {
+      "id": "untot",
+      "name": "Untot",
+      "page": "MHB I S. 310",
+      "desc": ""
+    }
+  ],
+  "_meta": {
+    "count": 25,
+    "source": "Seiten = Monsterhandbuch I bzw. II (Excel-Kürzel GRW/GRW2), alle 25 am PDF geprüft 2026-09-25"
+  }
+}
