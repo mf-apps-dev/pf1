@@ -15,8 +15,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/*.png'],
       manifest: {
-        name: 'PF1 Bogen',
-        short_name: 'PF1 Bogen',
+        name: 'PF1',
+        short_name: 'PF1',
         description: 'Selbstrechnender Bogen für PF1e — deutsch/englisch',
         theme_color: '#161826',
         background_color: '#161826',
