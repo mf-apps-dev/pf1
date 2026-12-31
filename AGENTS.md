@@ -26,6 +26,8 @@ Handy, Tablet und Desktop. Oberste Priorität: **exakte Daten und exakte Berechn
   Backup in einem privaten GitHub-Gist. **Schlüssel und Gist-Dateinamen
   (`pf1-bogen.json`, `pf1-bogen-gm.json`) nicht umbenennen**, sonst werden bestehende
   Daten nicht mehr gefunden.
+- Backup-Abgleich je Charakter (`store/syncMerge.js`): der neuere Stand gewinnt, Löschen läuft über
+  Löschvermerke (`deleted`) im Backup.
 - Store-`update` führt Objekte tief zusammen, Arrays werden ersetzt.
 - Datenfelder sind sprachgekeyt (`{de, en}`), EN nur, wo die Quelle es hergibt.
 

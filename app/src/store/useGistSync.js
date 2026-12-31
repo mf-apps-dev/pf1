@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react'
+import { mergeDeleted, mergeIndexes } from './syncMerge.js'
 
 const API = 'https://api.github.com'
 
@@ -110,17 +111,11 @@ export function useGistSync(profile = 'player') {
 
       let merged = localData
       if (remoteData?.index?.length && remoteData?.chars) {
-        const remoteById = Object.fromEntries(remoteData.index.map(e => [e.id, e]))
-        const localById  = Object.fromEntries(localData.index.map(e => [e.id, e]))
-        const allIds = new Set([...Object.keys(remoteById), ...Object.keys(localById)])
-        const mergedIndex = []
+        const deleted = mergeDeleted(localData.deleted, remoteData.deleted)
+        const { index: mergedIndex, fromRemote } = mergeIndexes(localData.index, remoteData.index, deleted)
         const mergedChars = {}
-        for (const id of allIds) {
-          const l = localById[id], r = remoteById[id]
-          const useLocal = l && (!r || (l.updated ?? 0) >= (r.updated ?? 0))
-          const winner = useLocal ? l : r
-          mergedIndex.push(winner)
-          mergedChars[id] = useLocal ? localData.chars[id] : remoteData.chars[id]
+        for (const { id } of mergedIndex) {
+          mergedChars[id] = (fromRemote.includes(id) ? remoteData : localData).chars[id]
         }
         const localMax  = Math.max(0, ...localData.index.map(e => e.updated ?? 0))
         const remoteMax = Math.max(0, ...remoteData.index.map(e => e.updated ?? 0))
@@ -129,6 +124,7 @@ export function useGistSync(profile = 'player') {
           ...localData,
           index: mergedIndex,
           chars: mergedChars,
+          deleted,
           homebrew:    preferLocal ? (localData.homebrew    ?? remoteData.homebrew)    : (remoteData.homebrew    ?? localData.homebrew),
           preferences: preferLocal ? (localData.preferences ?? remoteData.preferences) : (remoteData.preferences ?? localData.preferences),
         }

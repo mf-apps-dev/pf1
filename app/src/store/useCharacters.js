@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react'
 import { getCompanionBaseAttributes } from '../engine/companions.js'
+import { loadDeleted, saveDeleted } from './syncMerge.js'
 
 // Player profile uses legacy (unsuffixed) keys for backward compat.
 // GM profile uses _gm-suffixed keys — completely separate data.
@@ -343,6 +344,9 @@ export function useCharacters(profile = 'player') {
   }, [])
 
   const deleteChar = useCallback((id) => {
+    // Vermerk fürs Backup, sonst holt der Abgleich den Charakter zurück
+    const updated = (loadIndex() ?? []).find(e => e.id === id)?.updated ?? 0
+    saveDeleted(profile, { ...loadDeleted(profile), [id]: Math.max(Date.now(), updated) })
     setState(prev => {
       localStorage.removeItem(CHAR_KEY(id))
       const newIndex = prev.index.filter(e => e.id !== id)
@@ -367,14 +371,19 @@ export function useCharacters(profile = 'player') {
     })
   }, [])
 
-  /** Rückgängig nach deleteChar: Rohdaten + Listenposition unverändert zurückschreiben. */
+  /** Rückgängig nach deleteChar: Rohdaten + Listenposition zurückschreiben. `updated` muss
+      nach dem Löschvermerk liegen, falls der schon im Backup steht. */
   const restoreChar = useCallback(({ id, raw, entry, position }) => {
     if (!id || !raw || !entry) return
     localStorage.setItem(CHAR_KEY(id), raw)
+    const deleted = loadDeleted(profile)
+    const restored = { ...entry, updated: Math.max(Date.now(), (deleted[id] ?? 0) + 1) }
+    delete deleted[id]
+    saveDeleted(profile, deleted)
     setState(prev => {
       if (prev.index.some(e => e.id === id)) return prev
       const newIndex = [...prev.index]
-      newIndex.splice(Math.min(position ?? newIndex.length, newIndex.length), 0, entry)
+      newIndex.splice(Math.min(position ?? newIndex.length, newIndex.length), 0, restored)
       saveIndex(newIndex)
       return { ...prev, index: newIndex }
     })
@@ -458,7 +467,7 @@ export function useCharacters(profile = 'player') {
         if (s) preferences[key] = JSON.parse(s)
       } catch {}
     }
-    return { version: 2, index: state.index, chars, activeId: state.activeId, homebrew, preferences }
+    return { version: 2, index: state.index, chars, activeId: state.activeId, homebrew, preferences, deleted: loadDeleted(profile) }
   }, [state])
 
   const reinitialize = useCallback(() => {

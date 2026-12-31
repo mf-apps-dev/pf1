@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { PrintView } from './components/PrintView.jsx'
-import { useCharacters } from './store/useCharacters.js'
+import { useCharacters, DEFAULT_CHAR } from './store/useCharacters.js'
+import { loadDeleted, saveDeleted, mergeDeleted, mergeIndexes } from './store/syncMerge.js'
 import { useHomebrew }   from './store/useHomebrew.js'
 import { useGistSync }   from './store/useGistSync.js'
 import { GistSyncPanel } from './components/GistSyncPanel.jsx'
@@ -199,30 +200,28 @@ export default function App() {
   // on but haven't pushed yet (still in schedulePush's 3s debounce). Merging per id means
   // your own character only ever loses to remote if remote is genuinely newer for that
   // specific character — a fresh local edit's timestamp always wins its own comparison.
-  function mergeRemoteIndex(remoteIndex, localIndexList) {
-    const remoteById = Object.fromEntries((remoteIndex ?? []).map(e => [e.id, e]))
-    const localById  = Object.fromEntries(localIndexList.map(e => [e.id, e]))
-    const allIds = new Set([...Object.keys(remoteById), ...Object.keys(localById)])
-    const mergedIndex = []
-    const idsToWrite  = []
-    for (const id of allIds) {
-      const l = localById[id], r = remoteById[id]
-      const useRemote = r && (!l || (r.updated ?? 0) > (l.updated ?? 0))
-      mergedIndex.push(useRemote ? r : l)
-      if (useRemote) idsToWrite.push(id)
+  // Deletions travel along as markers (see store/syncMerge.js).
+  function applyRemoteData(data, { dropBlank = false } = {}) {
+    const deleted = mergeDeleted(loadDeleted(profile), data.deleted)
+    saveDeleted(profile, deleted)
+    let { index: merged, fromRemote, removed } = mergeIndexes(indexRef.current, data.index, deleted)
+    if (dropBlank) {
+      // Leerer Start-Charakter eines neuen Geräts gehört nicht in die Liste
+      const blank = JSON.stringify(DEFAULT_CHAR)
+      const blanks = merged.filter(e => !data.chars[e.id] && localStorage.getItem(CHAR_KEY_LS(e.id)) === blank).map(e => e.id)
+      merged  = merged.filter(e => !blanks.includes(e.id))
+      removed = [...removed, ...blanks]
     }
-    return { mergedIndex, idsToWrite }
-  }
-
-  function applyRemoteData(data, idsToWrite, mergedIndex) {
-    for (const id of idsToWrite) {
-      localStorage.setItem(CHAR_KEY_LS(id), JSON.stringify(data.chars[id]))
-    }
-    localStorage.setItem(CHARS_INDEX_LS, JSON.stringify(mergedIndex))
-    if (data.homebrew) { localStorage.setItem('pf1_homebrew', JSON.stringify(data.homebrew)); reloadHB() }
-    if (data.preferences) {
-      for (const [k, v] of Object.entries(data.preferences)) {
-        localStorage.setItem(k, JSON.stringify(v))
+    if (merged.length === 0 || (fromRemote.length === 0 && removed.length === 0)) return
+    for (const id of fromRemote) localStorage.setItem(CHAR_KEY_LS(id), JSON.stringify(data.chars[id]))
+    for (const id of removed)    localStorage.removeItem(CHAR_KEY_LS(id))
+    localStorage.setItem(CHARS_INDEX_LS, JSON.stringify(merged))
+    if (fromRemote.length > 0) {
+      if (data.homebrew) { localStorage.setItem('pf1_homebrew', JSON.stringify(data.homebrew)); reloadHB() }
+      if (data.preferences) {
+        for (const [k, v] of Object.entries(data.preferences)) {
+          localStorage.setItem(k, JSON.stringify(v))
+        }
       }
     }
     reinitialize()
@@ -234,10 +233,7 @@ export default function App() {
     pushReadyRef.current = false
     async function init() {
       const data = await pullRef.current()
-      if (data?.index?.length && data?.chars) {
-        const { mergedIndex, idsToWrite } = mergeRemoteIndex(data.index, indexRef.current)
-        if (idsToWrite.length > 0) applyRemoteData(data, idsToWrite, mergedIndex)
-      }
+      if (data?.index?.length && data?.chars) applyRemoteData(data, { dropBlank: true })
       pushReadyRef.current = true
     }
     init()
@@ -260,9 +256,7 @@ export default function App() {
       try {
         const data = await pullRef.current()
         if (!data?.index?.length || !data?.chars) return
-        const { mergedIndex, idsToWrite } = mergeRemoteIndex(data.index, indexRef.current)
-        if (idsToWrite.length === 0) return
-        applyRemoteData(data, idsToWrite, mergedIndex)
+        applyRemoteData(data)
       } finally {
         checking = false
       }
